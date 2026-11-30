@@ -47,22 +47,22 @@
     <div class="grid">
       <div class="field">
         <label>1. Диаметр трубы (мм)</label>
-        <input type="number" id="inDiam" value="315" min="0" max="799" step="1">
+        <input type="number" id="inDiam" placeholder="Например: 315" min="0" max="799" step="1">
         <span class="hint">15–799 мм, или 0 (без диаметра)</span>
       </div>
       <div class="field">
         <label>2. Напряжение сварки (В)</label>
-        <input type="text" id="inVolt" value="42" placeholder="6–89 или 39,5">
+        <input type="text" id="inVolt" placeholder="Например: 42">
         <span class="hint">Целое 6–89 В, либо 39,5 (код 90)</span>
       </div>
       <div class="field">
         <label>3. Время сварки (сек)</label>
-        <input type="number" id="inTime" value="600" min="1" max="5940" step="1">
+        <input type="number" id="inTime" placeholder="Например: 600" min="1" max="5940" step="1">
         <span class="hint">От 900 с кодируется в минутах (915–999)</span>
       </div>
       <div class="field">
         <label>4. Сопротивление (Ом)</label>
-        <input type="text" id="inRes" value="2.69">
+        <input type="text" id="inRes" placeholder="Например: 2.69">
         <span class="hint">0.01–9.99 (код 8) / 10.0–99.9 (код 7)</span>
       </div>
       <div class="field">
@@ -123,13 +123,14 @@
         <span class="hint">Оставьте пустым или '-' чтобы скрыть</span>
       </div>
       <div class="field">
-        <label>Логотип (logo.png)</label>
+        <label>Логотип</label>
         <div class="logo-bar">
-          <input type="file" id="inLogo" accept="image/*" style="flex:1;">
-		            <button type="button" class="btn-secondary btn-sm" onclick="resetDefaultLogo()">По умолчанию</button>
+          <input type="file" id="inLogo" accept="image/*" style="display:none;">
+          <button type="button" class="btn-secondary btn-sm" onclick="document.getElementById('inLogo').click()">Выбрать файл...</button>
+          <button type="button" class="btn-secondary btn-sm" onclick="resetDefaultLogo()">По умолчанию</button>
           <button type="button" class="btn-secondary btn-sm" onclick="clearLogo()">Убрать</button>
         </div>
-        <span class="hint" id="logoStatus">Без логотипа (выбранный файл запоминается в браузере)</span>
+        <span class="hint" id="logoStatus">Загрузка...</span>
       </div>
     </div>
   </div>
@@ -308,7 +309,19 @@ function recalculateAll(preserveUserCode = false) {
 
   const warnings = new Array();
   const errors = new Array();
-
+  const dEmpty = !document.getElementById("inDiam").value.trim();
+  const vEmpty = !document.getElementById("inVolt").value.trim();
+  const tEmpty = !document.getElementById("inTime").value.trim();
+  const rEmpty = !document.getElementById("inRes").value.trim();
+  if (dEmpty || vEmpty || tEmpty || rEmpty) {
+    generatedCode = "";
+    lastCanvas = null;
+    document.getElementById("previewImg").removeAttribute("src");
+    statusEl.textContent = "Заполните обязательные поля 1–4 (диаметр, напряжение, время, сопротивление) для расчёта кода и предпросмотра этикетки.";
+    statusEl.style.display = "block";
+    updateHGapVisibility();
+    return;
+  }
   const diamRaw = document.getElementById("inDiam").value.trim();
   let diamStr = "000";
   if (!/^\d{1,3}$/.test(diamRaw)) {
@@ -579,7 +592,10 @@ function canvasToPng600DpiBlob(canvas) {
 }
 
 function downloadPng() {
-  if (!lastCanvas) return;
+    if (!lastCanvas) {
+    alert("Сначала заполните обязательные поля 1–4, чтобы сформировать этикетку.");
+    return;
+  }
   const blob = canvasToPng600DpiBlob(lastCanvas);
   const a = document.createElement("a");
   a.href = URL.createObjectURL(blob);
@@ -588,7 +604,10 @@ function downloadPng() {
 }
 
 function downloadPdf() {
-  if (!lastCanvas) return;
+    if (!lastCanvas) {
+    alert("Сначала заполните обязательные поля 1–4, чтобы сформировать этикетку.");
+    return;
+  }
   const dpi = 600;
   const mmToPx = dpi / 25.4;
   const a4W = Math.round(210 * mmToPx);
