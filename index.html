@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Генератор этикеток ГОСТ ISO 13950-2025 (600 DPI)</title>
+<title>Генератор этикеток ГОСТ ISO 13950</title>
 <style>
   :root {
     --bg: #f4f6f9; --card: #ffffff; --text: #1e293b; --muted: #64748b;
@@ -12,58 +12,71 @@
   }
   * { box-sizing: border-box; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif; }
   body { margin: 0; padding: 16px; background: var(--bg); color: var(--text); line-height: 1.45; }
-  .container { max-width: 820px; margin: 0 auto; }
+  .container { max-width: 920px; margin: 0 auto; }
   h1 { font-size: 1.35rem; margin: 0 0 16px; text-align: center; }
-  .card { background: var(--card); border-radius: 12px; padding: 18px; margin-bottom: 16px; box-shadow: 0 2px 8px rgba(0,0,0,0.06); }
+  .card { background: var(--card); border-radius: 12px; padding: 18px; margin-bottom: 16px; box-shadow: 0 2px 8px rgba(0,0,0,0.06); width: 100%; }
   .card h2 { font-size: 1.05rem; margin: 0 0 14px; border-bottom: 1px solid #e2e8f0; padding-bottom: 8px; }
-  .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 12px; }
-  .field { display: flex; flex-direction: column; }
-  label { font-size: 0.85rem; font-weight: 600; margin-bottom: 4px; color: #334155; }
-  input, select { padding: 9px 11px; border: 1px solid var(--border); border-radius: 8px; font-size: 0.95rem; width: 100%; background: #fff; }
+  .grid { display: grid; gap: 12px; }
+  .grid-4 { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  .grid-2-1 { grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr); }
+  @media (max-width: 760px) {
+    .grid-4 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .grid-2-1 { grid-template-columns: minmax(0, 1fr); }
+  }
+  @media (max-width: 480px) {
+    .grid-4 { grid-template-columns: minmax(0, 1fr); }
+  }
+  .field { display: flex; flex-direction: column; justify-content: flex-start; min-width: 0; }
+  .field label { display: block; font-size: 0.85rem; font-weight: 600; color: #334155; line-height: 1.25; height: 2.55em; overflow: hidden; margin-bottom: 5px; }
+  .field label.label-1line { height: auto; margin-bottom: 6px; }
+  input, select { font-family: inherit; padding: 9px 11px; border: 1px solid var(--border); border-radius: 8px; font-size: 0.95rem; width: 100%; background: #fff; color: var(--text); }
   input:focus, select:focus { outline: none; border-color: var(--primary); box-shadow: 0 0 0 3px rgba(37,99,235,0.15); }
-  .hint { font-size: 0.78rem; color: var(--muted); margin-top: 3px; }
+  .hint { font-size: 0.78rem; color: var(--muted); margin-top: 4px; min-height: 1.15em; }
   .alert { padding: 10px 12px; border-radius: 8px; font-size: 0.88rem; margin-top: 10px; white-space: pre-line; }
   .alert-info { background: var(--info-bg); color: var(--info-text); }
   .alert-warn { background: var(--warn-bg); color: var(--warn-text); }
   .btn-row { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 14px; }
-  button { cursor: pointer; border: none; border-radius: 8px; padding: 11px 16px; font-size: 0.95rem; font-weight: 600; transition: 0.15s; flex: 1; min-width: 160px; }
+  button { font-family: inherit; cursor: pointer; border: none; border-radius: 8px; padding: 11px 16px; font-size: 0.95rem; font-weight: 600; transition: 0.15s; flex: 1; min-width: 160px; }
   .btn-primary { background: var(--primary); color: #fff; }
   .btn-primary:hover { background: var(--primary-hover); }
   .btn-secondary { background: #e2e8f0; color: #1e293b; }
   .btn-secondary:hover { background: #cbd5e1; }
-  .btn-sm { padding: 6px 10px; font-size: 0.82rem; min-width: auto; flex: 0; white-space: nowrap; }
+  .btn-sm { padding: 8px 10px; font-size: 0.82rem; min-width: auto; flex: 1; white-space: nowrap; text-align: center; }
   .preview-box { text-align: center; background: #f8fafc; border: 1px dashed var(--border); border-radius: 8px; padding: 12px; overflow-x: auto; }
   .preview-box img { max-width: 100%; height: auto; border: 1px solid #e2e8f0; background: #fff; }
-  .logo-bar { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+  .logo-bar { display: flex; align-items: center; gap: 6px; flex-wrap: nowrap; }
+  @media (max-width: 480px) { .logo-bar { flex-wrap: wrap; } }
+  .bb-hint { font-size: 0.8rem; color: #475569; background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 6px; padding: 6px 10px; margin-bottom: 12px; }
+  .bb-hint code { background: #e2e8f0; padding: 1px 4px; border-radius: 4px; font-family: Consolas, monospace; color: #0f172a; }
   .mono { font-family: "Courier New", Consolas, monospace; font-weight: 700; letter-spacing: 0.5px; }
 </style>
 </head>
 <body>
 <div class="container">
-  <h1>Генератор этикеток ГОСТ ISO 13950-2025 (600 DPI)</h1>
+  <h1>Генератор этикеток ГОСТ ISO 13950</h1>
 
   <div class="card">
     <h2>1. Параметры сварки</h2>
-    <div class="grid">
+    <div class="grid grid-4">
       <div class="field">
         <label>1. Диаметр трубы (мм)</label>
         <input type="number" id="inDiam" placeholder="Например: 315" min="0" max="799" step="1">
         <span class="hint">15–799 мм, или 0 (без диаметра)</span>
       </div>
       <div class="field">
-        <label>2. Напряжение сварки (В)</label>
-        <input type="text" id="inVolt" placeholder="Например: 42">
-        <span class="hint">Целое 6–89 В, либо 39,5 (код 90)</span>
+        <label>2. Напряжение сварки (в)</label>
+        <input type="text" id="inVolt" placeholder="Например: 40">
+        <span class="hint">Целое 6–89 в, либо 39,5</span>
       </div>
       <div class="field">
         <label>3. Время сварки (сек)</label>
-        <input type="number" id="inTime" placeholder="Например: 600" min="1" max="5940" step="1">
-        <span class="hint">От 900 с кодируется в минутах (915–999)</span>
+        <input type="number" id="inTime" placeholder="Например: 300" min="1" max="5940" step="1">
+        <span class="hint">От 900 сек кодируется в минутах (до 99 мин)</span>
       </div>
       <div class="field">
         <label>4. Сопротивление (Ом)</label>
-        <input type="text" id="inRes" placeholder="Например: 2.69">
-        <span class="hint">0.01–9.99 (код 8) / 10.0–99.9 (код 7)</span>
+        <input type="text" id="inRes" placeholder="Например: 1.23">
+        <span class="hint">0.01–9.99 / 10.0–99.9</span>
       </div>
       <div class="field">
         <label>5. Время охлаждения (мин)</label>
@@ -83,11 +96,12 @@
           <option value="7">7 — ±25%</option>
           <option value="8" selected>8 — ±30% (по умолчанию)</option>
         </select>
+        <span class="hint"></span>
       </div>
       <div class="field">
         <label>7. Код производителя (4 знака)</label>
         <input type="text" id="inProd" value="БSTБ" maxlength="4">
-        <span class="hint">A–Z, +, Б (28), Ч (29)</span>
+        <span class="hint">A–Z, +, Б, Ч</span>
       </div>
       <div class="field">
         <label>8. Темп. компенсация K' (2 цифры)</label>
@@ -97,33 +111,31 @@
     </div>
     <div id="calcStatus" class="alert alert-info" style="display:none;"></div>
     <div id="calcWarn" class="alert alert-warn" style="display:none;"></div>
+
+    <div id="previewWrap" style="margin-top:16px; display:none;">
+      <label class="label-1line">Предпросмотр этикетки:</label>
+      <div class="preview-box">
+        <img id="previewImg" alt="Предпросмотр этикетки">
+      </div>
+    </div>
   </div>
+
   <div class="card">
     <h2>2. Редактирование кода, подписей и логотипа</h2>
-    <div class="grid">
-      <div class="field" style="grid-column: 1 / -1;">
-        <label>24-значный код для штрихкода и подписи</label>
+    <div class="bb-hint">
+      Теги: <code>[b]жирный[/b]</code>, <code>[i]курсив[/i]</code>, <code>[u]подчёркнутый[/u]</code>, <code>[s]зачёркнутый[/s]</code>. <code>(- скрывает поле)</code>
+    </div>
+    <div class="grid grid-2-1" style="margin-bottom: 12px;">
+      <div class="field">
+        <label class="label-1line">24-значный код для штрихкода и подписи</label>
         <div style="display:flex; gap:8px;">
           <input type="text" id="editCode" class="mono">
-          <button type="button" class="btn-secondary btn-sm" id="btnFixCs" style="display:none;" onclick="fixChecksum()">Пересчитать КС</button>
+          <button type="button" class="btn-secondary btn-sm" id="btnFixCs" style="flex:0; display:none;" onclick="fixChecksum()">Пересчитать КС</button>
         </div>
         <div id="editInfo" class="alert alert-warn" style="display:none;"></div>
       </div>
       <div class="field">
-        <label>Верхняя подпись 1 (Напряжение)</label>
-        <input type="text" id="txtVolt">
-      </div>
-      <div class="field">
-        <label>Верхняя подпись 2 (Сварка)</label>
-        <input type="text" id="txtTime">
-      </div>
-      <div class="field">
-        <label>Верхняя подпись 3 (Охлаждение)</label>
-        <input type="text" id="txtCool">
-        <span class="hint">Оставьте пустым или '-' чтобы скрыть</span>
-      </div>
-      <div class="field">
-        <label>Логотип</label>
+        <label class="label-1line">Логотип</label>
         <div class="logo-bar">
           <input type="file" id="inLogo" accept="image/*" style="display:none;">
           <button type="button" class="btn-secondary btn-sm" onclick="document.getElementById('inLogo').click()">Выбрать файл...</button>
@@ -133,11 +145,33 @@
         <span class="hint" id="logoStatus">Загрузка...</span>
       </div>
     </div>
+    <div class="grid grid-4">
+      <div class="field">
+        <label>Напряжение</label>
+        <input type="text" id="txtVolt">
+        <span class="hint"></span>
+      </div>
+      <div class="field">
+        <label>Сварка</label>
+        <input type="text" id="txtTime">
+        <span class="hint"></span>
+      </div>
+      <div class="field">
+        <label>Охлаждение</label>
+        <input type="text" id="txtCool">
+        <span class="hint"></span>
+      </div>
+      <div class="field">
+        <label>Диаметр</label>
+        <input type="text" id="txtDiam">
+        <span class="hint"></span>
+      </div>
+    </div>
   </div>
 
   <div class="card">
     <h2>3. Раскладка листа А4 и сохранение</h2>
-    <div class="grid">
+    <div class="grid grid-4">
       <div class="field">
         <label>Ширина наклейки на А4 (мм)</label>
         <input type="number" id="a4Width" value="85" min="30" max="200" step="0.5">
@@ -152,20 +186,13 @@
       </div>
       <div class="field">
         <label>Количество наклеек для PDF</label>
-        <input type="number" id="a4Count" placeholder="Пусто = заполнить 1 лист" min="1" step="1">
+        <input type="number" id="a4Count" placeholder="Заполнить лист" min="1" step="1">
       </div>
     </div>
 
     <div class="btn-row">
       <button type="button" class="btn-primary" onclick="downloadPng()">Скачать этикетку PNG (600 DPI)</button>
       <button type="button" class="btn-primary" onclick="downloadPdf()">Скачать лист(ы) А4 PDF (600 DPI)</button>
-    </div>
-
-    <div style="margin-top:16px;">
-      <label>Предпросмотр этикетки:</label>
-      <div class="preview-box">
-        <img id="previewImg" alt="Предпросмотр этикетки">
-      </div>
     </div>
   </div>
 </div>
@@ -178,19 +205,21 @@ const STANDARD_DIAMETERS = new Set(Array.of(
 const ALLOWED_CHARS = "ABCDEFGHIJKLMNOPQRSTUVWXYZ+БЧ";
 
 const ITF_PATTERNS = {
-  '0': 'nnwwn', '1': 'wnnnw', '2': 'nwnnw', '3': 'wwnnn', '4': 'nnwnw',
-  '5': 'wnwnn', '6': 'nwwnn', '7': 'nnnww', '8': 'wnnwn', '9': 'nwnwn'
+  "0": "nnwwn", "1": "wnnnw", "2": "nwnnw", "3": "wwnnn", "4": "nnwnw",
+  "5": "wnwnn", "6": "nwwnn", "7": "nnnww", "8": "wnnwn", "9": "nwnwn"
 };
 
-let generatedCode = "";
+// Вставь свою строку Base64 из logo_base64.txt внутрь двойных кавычек (в одну строку, без переносов)
 const DEFAULT_LOGO_DATA_URL = `data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAM4AAABBCAMAAACuJ2v7AAACB1BMVEVHcExReqtFb550o89lk8VZgrFyoc4QKkQkOF9ij8FunctQerJkksR3pdF6qdIqQmpyoM1zo89Xg7tNd6wzV4B5qdNqmsqFsNVvnsxRfLd8p9BnlsdQe7V4qdItSnFllMZnlshGb595qNJmlsc+YYqAsNhah7wfNVhcib9hkMRzo81Wg7gsSnIgN1tKdK9Qe7QVLEhci8EzUXt8q9VypM82VoBOebBMd7Njk8cwS3VJcqNpm8s9Yo5yo85AZ5A9YIxhj8SCtdpJc65Ca5VYhbkwTXVklMmDs9mIuNw6XYdjk8gqRGuDtNp6rNRghqRFbZolOmFbh7hHcJxEbZmMttiJvd9klMgyT3gNITZYh780VoAOJj5GbK5xoM0jOl9JcqciPF9Tgrs8YIygwNheiKi31t8/Y5GfwdolR2osRG5Hbq95rNTO7PKAobsrTHIWL0yMweB9oMCqydu+3Oi+3eVCZKxMfLLH5etSgbrN6/LP7fPQ7vPL6fF0maLP7fMNJzwLITUNJjsiM1kPKUElOl8dL1NBaY9HcpcpQGZghqaDo7ooSm0lRmhWhb92n84xTnU+Yok1VHwsRm07ZJM5W4MUHz6wz9vQ7vOiwtsKHi8KGiiqydwiN1oMIzgTHTsZKku62uHX8fQ4X459rNVFcJOGp7sXJUUuSXBBZKoSFjIgQGFejsVcjbYAXInxAAAAf3RSTlMADDQmHQlGis0DMVQQUl/0F3ZEFiychHo9ZDdPgJE5a5ciaV1yrjjeJ3nQLWnTzHLsjUyGqsyOpsydafpnvdybqv277M7r38vb6ruyuuL+reydmM2X7PrXmriNjfnroUjB5rTs6/2BzYzd5fZ26nl2+5qi2fzw/V/99D+j5umNNlO89wAADvVJREFUaN7VW/lbE8nWfjPdae1Ous1C9sSExIQsmBgTIUMIhkVAFhEVFAfHddSRbxzvzOMs97v3ExEUveOCgwsIw8zgKI73j/yqqrMTfw+H5zF1znvqVL19qmvpboFPibkZOiRCjmn+hsPRDjN2rmigi4XccGhNsVi7vsfUc6NtSwftjuQigp9OmE2AHkO+wGg4EwnltaYbMV1Mz+/AxJimwwkT7B6c4vv7XTOubCbz0TsoEXYOnRjeYXTapjUmL2weGAFXwJSXrD5EIuFRPqWAgyNBWO0cccc1CZchm4Hs1Y5a+ybHJ/OTfZ5bop+HE7YUeCTGdwwZk1vXDr7bCqszMhnJWUN5PhCOmDgrUobRHAxQTpHk6BI7ZA5wTyO8aUTaZOnWR7wwjogT3EjQ3g2jHVaXbCFcBBtMJp1jJ+Tmhh6DRqtP358FbxFHc/IgUrzg4oIYEWQjSQ4hZDA4/YjHGz81Op3bLs0Ykc0iYLGTESdr4dEbU7DAzkF2CkHoDVIKToUsQHF3o/OZdmMziug5k1Xv6haQUoRBpCWSFQuCLv8IeIkjyRE4BYof7Q0+3BJuGPReK5eLQp7QImq0jIAzwClD0RsM8BudAxAlZxAkPxoofHN7Q9MZ7wEnwXIL9gkNcnI0B3LLWATBgyBOGSULeFka5GCUZPhtSAkImTWNy6bnPJyi6NRIRkHhNJtpMqtxoxy5+8nSGQpAsWiDeijGrN1ARh0nGQwK3A083uI6QkcrQD8oYNQDS9CZBgY89iCC0pUrkg16myGojz3xCciNIqhAhpZvbtQpuh3BAQyMYMQCSwoer2cE+m45l4OdLDXjScLKw8EWiBq8T2KBHMDbye1jam9cOilypxAuNgQtiG7CtWn0uCqncZvByPObVt6byWBE1hshcNCYxUZccRxtZPnUd9tdm7wwCn83XFFfVKj1ssk+ybgZzmQ1TgkQIMtob8jtqLsHI0ZEBSFnF4yiMkJzU8eNI0trkjA5ZXClIGjIabUhs0N2YAOStxvRGczkQPq8mWPp6Lz+xa6SfPGFaB7+8tumrq7WB8O7hnd9S7AzzQ565G66uavkeP1gMZlNZypqF+VMK26e2WbaW2X6Ytf1vVUHsHI/vrjeWjrjf0sqnfm27NZ6hlZVkzPoJwcaazrs8VmtxkDOT6zXN9bX75Xlzj3N3tWVO7MrK7Ors7OkcOfO+t2D5OT62f57s3dLbrPrB24WwlfWLsEX0DJbbVrZjbM1ptn1lhIh7ZeV/VifvTdcIHTgDlEPlOnsZ0EAc4xs/70zOJfTdwvJSX16kwwhc8vq7N07FXL3jmbv3SoLo8PfXFldr7KurO5m2Wmtrl8ACZ2VGhOhU2O6c3d1tlPtZPOBmn7Mrt47r9Ihzc5W0qFBCB1HnEwEoRne5xM9kfxU35SdXBMSpUbWNXtrLCuzOlxaXV2v9Vzdz7KzMrtdCNWW1W2m69sbW539jLG5UwdaYak7QOKvVNKhnuuk61rJwHsQTYe6Q5ls4IeLBLuwWrhMJVkn2VmnhSKwfnd9tsm8snJvWwrWVz8vZ6c6oyw7lVHu3q2XHXKZVy/QPu5evVMHOlAvO7sL2enRjAxggktHxbTLl5+6qAM6135h8p9K0TSxnzLyy9+BroUaP6b+/Te5tJ1/V0Mqcginf6mJcghn67j+/QvZc1xdq+0G09cOk+4foU5HynQO0SB7yGALi7xg8A5Jo65MNvJDH4G6/vyVysnzzZ+VRdTSfzHGoLaYn9xzHarfr1ebVGk+2MX05R6IKjaGQm1zJ1X/PAkasjnWS9A/e3mmoI25XoUaxHyWxfizA+hV41/a26yGb7qkQr+S6aCXFnrLdE4yXzh0/CA/k/ZlTVFrJJO8mCAz90+PqUzVndZ9DAuQXYFTnlIdTRVwH7P8ZIaXFcrPSUJM7ytoF6nSrz7VQ5JB5R3tFNOTcLDfx3mUlze3Gj5ZiHCxtmE43LDxdinijVgjk+M//KQF8k+onKv/0NPHwAmkUxrPOVa2VO4d7Mz0JAJvDeZkerSgsZr9VSGVkqulUHVI7UdV81FmyxQinKsFyBZTEeyDgWx+KBuZzPf1kSsx+Ob169dvTtVfdE8x0EYvq0yLr19zVfg1anozAj8DvyvTYfaBgnaZoG8GC4qHuSo1IWzM6fXr6n7YGHaZRCj8FmWAOaMtZgyK6ZjVFQi4rO4f3IDh5z9evXr1h1KfzncMvKaQ3d01Wnz1r2r8/6jtj++hMPB/S/Z/Mvu1gvbVH8ypcIVU1x//h8mP379irk6w31f/rN5pqUYnfqY+/7IVxf89DfIzG70u2TXqzQ5lslN0VDpfEvnqDfeJ7HxF0aBEznXB36nnd9X4j6z2ZchfVYMs6u9FOpd/r1A8LM7LNwV5qbYPJ4vw0lAd/zKLo4BhL38viaojHg4ajRP2UVcy4Aq4fyW3tfDXo0eP/vrmE+8L/sHQdDKsIEeLj/5RjQuPmMBVAzqp+lfx3vnmL9pEZcga+SsPLzN/U9N+lKFGfPOoniARJqcxPuZzZSL92aNLJ8jE9pDKlU89VDhGwGOTWcmOPlp82FaNh1jthzAxcLzafqw4s10h6LFiE23H1DoPj9E/+g/BzIgcq9ePPuYYwZWH2+XYMegQ9Ftmktl8lmw/TyyTRVT3gMknnmyceEuw+wnwAfTQ4oMT1fh5tTbO14CfUfXtyYLWS9GuIp23D6rl7f0HZJQkmLm3pv2TzMGN3gf1BO0ho8K5NBG9LxDwnFweIx26zyT2CToUWx43CLf0Y89o+VI13qnWho79HC7TYXqJDlVKdNQqz+6X5CR9DNGhlmueSLCa9zsKvzXSS19OGUJB16ZlMpMbHaN0Ys+YdHyCDsWWExA5jC3Tclc1fphV7oWO/Zbp7GX1SnQqa55gccZ0+wrSob4VO6/242BV+CbVqMNR1sy+zkKdzi5mR9yteKQBPu0SXKLdsUyaEI8uE1ka+wQdBv43YJnB+BItLzdV4YcY3oUOhlXQYfYinaOqUyEkjbPUUX77pwrPIiyfrQp/VTU2qxGOVgxC1hmE9fS9ADc15JsJTPQtPSNX5tDTpaWlp8v1X+4eZuB/rZwFIVpcWvq8Ej7ITE8Po+NpNbaX2Q8V6RD0abEzJ1jI7aOhi4U4UmU7zcKQmkeWKiKg0Okl6Nxct33Q098fSOu99jE6xq4+f0rk+aX6dN5TrANODIyeZo5PK8/Cp5nlvQ6d1O9pBR0Ws0jnCEHfn64M+X47ncNq+MrLdfZpsWtHaJ3KHTVrD7qEqMDAhy3S0NBQNv6UjIDm94vPiSweaoamLIUxMEaxxTb4NV7j2fn3RHm/pxWilgqavn7Oah6B2MliVNBRQxbpEHSxRIeF7NxG57PnqgzroYbXfq4aFgn1I2o7ZTo0CDsgKH7vZqDb198f6U90/Umm6ktri1TmF/eU5PnzQg4OU2z+IPR8CsbnqmPJT9UW18h43zdPS1+W6bCIJToEnf+6SIe6zm+ng0OF8Is14el1oMp8BZ3TNAihE3fIRt4nBqyhjHdqMk5vL/PxuXlV1op/a2vqDJN+sEDNeyVBM0J4b8zXkQXaz31rtFhBh6pzxYTsIQ3MFel8Tl3X6tBpmp+rE35tjj4tOE5LxyvoMFf26l0x+EaTk77JzPjj+NGTZDLoXFhYm6sRNTuetxukvNBKHxwKCr5+N1fruLaxQM/5+xaoUkGHqgu7C9pxgi6U6FDXhX11btSrG9v6sTa3wUbwcVqngs5uGmSNsHEjqFhz/FBEGvL2bLX9+9+0M+/eLdQIy46MzynwYkxC0CB7YNj/YqPG74Xq2crsFXSoulGiQ9CNliId6rpRjw7ObuvHu3fDhQtC6lTSoY5zZJrXixBE46nAZLK/v21rynV0kawWe1vevaiU316QTrbHpdDXq7/99tuHVpAttQxdjPSl2u3dfnUZb/3wG9HPlOlQ+EORzoEPRCnRIQoNWU8OHqdBK2Su4HeAWD9UPsn5QFG6XCUwKHsGtP2RUD6f/Dg0PLdHRwN9ubtC9u9vgml6Sxdfajk+v3/xKiY4IYgE2VqZb14ou134sjBjiAdbiHq8/Jiyaff+3btbijPdMEFbhosPMKlry8FP7HlbK/sx3FpcZC9URqDXhOj76eMfTYi+lPJG+U1fMuvq6+85sjh/uN47oK2enhvTNyLx22ZwBq3XCFNDftLCt5O7x9vNp62IRAPuSd+hueV47Q607cb0liOx1aPd9CElCteQm0FC14h0zAmt1qlHVFJGMJML92V+ujp2P94TMpe3OabkjS33+a3p9ow1IpBV18Dnk5LF3qif4uDUADatkAWDq9vu/mjtaxt7e3TxkMsOAwLhfD4zqWu/Ed+a5qNZKDYYZXyc0pIKjSmOZo1ThnUAExZErelQ/mNkqp1MCZOZ/BPfx0z/ZChvjGzdPn97yyH6oRG0Gi7gs0pig9JBWxtu2el3Hc4BTaBbiESSH319z3RDXm+/a8gX9g15nwzppm/fnjYhBQNZb2zwbTbup2CODmgFGQMpDPqd+ki3kJzyfhyiu7hAJjKUTT7xhi/Gp7dCmlteGMl+QEIs1sDfFUDTo5EtEJwpA3dL0gfGH48n+8X8UPJjMjvk7dfA5r29pfNOKLKAgBOKHbpQI3/1IZpCIfhlkhxw0i3OlXE/7vOfgl+SJEERB/kRS7hd4iYCSPlh9CB2vrG/yYHojkN2chqRdFmRn/j0mZgtyE9gwCNPgEzJnF2b0mNwlMzSZNYImxqcDrRw6HBKJgftCRk517ko2TPrtTDo6ebZa9TY6GcgxjQ4MrU5NGh88eqgR1BGKvAkDZ+LUxAUUzZ9miRHkgG/IZqGtdsAk9ksYidIewKyxuNCzhs9R/bMZCsnOEHWfo7TW0RFgnVCMuqh2ymfU5vpd3dGzu+H12pQ6KeTJFfEQE42igZ+vz0I6HbSp9QOvs0Nv1OxwKqHXbSTkxD9dpKkyuLnFbJ5M0PETpJ2h6MNdsm1GU4rko2cP1Myl4KFc9oRuxGCBjtN3G5TD8ISPJI/CA9GPPCTtIRN7XDvvP+EwM4DbsT1ZN4OISyaNbwDbXxbO0zYsSLG4NaF2tBjTiT4HnqK3hG3zP8DCN58S29SNKAAAAAASUVORK5CYII=
-`.replace(/\s+/g, '');
+`;
+
+let generatedCode = "";
 let logoImageObj = null;
 let lastCanvas = null;
 
 function calculateChecksum(data23) {
   let sum = 0;
-  const rev = data23.split('').reverse();
+  const rev = data23.split("").reverse();
   for (let i = 0; i < rev.length; i++) {
     sum += parseInt(rev.at(i), 10) * (i % 2 === 0 ? 3 : 1);
   }
@@ -203,8 +232,8 @@ function encodeManufacturer(code4) {
   let res = "";
   for (const ch of up) {
     const idx = ALLOWED_CHARS.indexOf(ch);
-    if (idx === -1) return { err: `Недопустимый символ '${ch}' в коде производителя (допустимы A-Z, +, Б, Ч).` };
-    res += String(idx + 1).padStart(2, '0');
+    if (idx === -1) return { err: "Недопустимый символ '" + ch + "' в коде производителя (допустимы A-Z, +, Б, Ч)." };
+    res += String(idx + 1).padStart(2, "0");
   }
   return { val: res };
 }
@@ -213,10 +242,10 @@ function encodeResistanceUMode(ohm) {
   if (ohm < 9.995) {
     const valInt = Math.round(ohm * 100);
     if (valInt === 1000) return { expr: "7", str: "100", decoded: 10.0 };
-    return { expr: "8", str: String(valInt).padStart(3, '0'), decoded: valInt / 100 };
+    return { expr: "8", str: String(valInt).padStart(3, "0"), decoded: valInt / 100 };
   } else {
     const valInt = Math.min(Math.round(ohm * 10), 999);
-    return { expr: "7", str: String(valInt).padStart(3, '0'), decoded: valInt / 10 };
+    return { expr: "7", str: String(valInt).padStart(3, "0"), decoded: valInt / 10 };
   }
 }
 
@@ -232,68 +261,84 @@ function decodeCodeFields(code24) {
   const tkStr = code24.slice(21, 23);
   const csStr = code24.charAt(23);
 
+  let prodLetters = "";
+  let hasExtraProdCodes = false;
+  for (let i = 0; i < 8; i += 2) {
+    const num = parseInt(prod.slice(i, i + 2), 10);
+    if (num >= 1 && num <= ALLOWED_CHARS.length) {
+      prodLetters += ALLOWED_CHARS.charAt(num - 1);
+    } else {
+      prodLetters += "(код:" + prod.slice(i, i + 2) + ")";
+      hasExtraProdCodes = true;
+    }
+  }
+  let prodDesc = prod + " (" + prodLetters + ")";
+  if (hasExtraProdCodes) {
+    prodDesc += " — доп. данные";
+    warnings.push("Код производителя '" + prod + "' содержит коды вне набора 01–29 (используется как доп. информация)");
+  }
+
   const diamInt = parseInt(diamStr, 10);
   let diamDesc = "";
   if (diamInt === 0) diamDesc = "000 (без диаметра)";
   else if (diamInt >= 15 && diamInt <= 799) {
-    diamDesc = `${diamInt} мм`;
-    if (!STANDARD_DIAMETERS.has(diamInt)) warnings.push(`Диаметр ${diamInt} мм не входит в стандартный ряд ГОСТ 18599`);
+    diamDesc = diamInt + " мм";
+    if (!STANDARD_DIAMETERS.has(diamInt)) warnings.push("Диаметр " + diamInt + " мм не входит в стандартный ряд ГОСТ 18599");
   } else {
-    diamDesc = `${diamInt} (вне диапазона 015–799 мм)`;
-    warnings.push(`Диаметр '${diamStr}': коды 001–014 зарезервированы, 800–999 отданы под дюймы по ГОСТ`);
+    diamDesc = diamInt + " (вне диапазона 015–799 мм)";
+    warnings.push("Диаметр '" + diamStr + "': коды 001–014 зарезервированы, 800–999 отданы под дюймы по ГОСТ");
   }
 
   const resRaw = parseInt(resStr, 10);
   let resDesc = "";
-  if (mode === "8") resDesc = `${(resRaw / 100).toFixed(2)} Ом (режим 8, U/K')`;
-  else if (mode === "7") resDesc = `${(resRaw / 10).toFixed(1)} Ом (режим 7, U/K')`;
+  if (mode === "8") resDesc = (resRaw / 100).toFixed(2) + " Ом (режим 8, U/K')";
+  else if (mode === "7") resDesc = (resRaw / 10).toFixed(1) + " Ом (режим 7, U/K')";
   else if (Array.of("1", "2", "3").includes(mode)) {
     const mult = { "1": 1.0, "2": 0.1, "3": 0.01 };
-    resDesc = `${+(resRaw * mult[mode]).toFixed(2)} Ом (режим ${mode}, U/K)`;
+    resDesc = +(resRaw * mult[mode]).toFixed(2) + " Ом (режим " + mode + ", U/K)";
   } else {
-    resDesc = `код ${resStr} (режим '${mode}')`;
-    warnings.push(`12-я цифра '${mode}' не относится к стандартным U-режимам (1, 2, 3, 7, 8)`);
+    resDesc = "код " + resStr + " (режим '" + mode + "')";
+    warnings.push("12-я цифра '" + mode + "' не относится к стандартным U-режимам (1, 2, 3, 7, 8)");
   }
 
   const voltInt = parseInt(voltStr, 10);
   let voltDesc = "";
-  if (voltInt === 90) voltDesc = "39,5 В (спецкод 90)";
-  else if (voltInt >= 6 && voltInt <= 89) voltDesc = `${voltInt} В`;
+  if (voltInt === 90) voltDesc = "39,5 в (спецкод 90)";
+  else if (voltInt >= 6 && voltInt <= 89) voltDesc = voltInt + " в";
   else {
-    voltDesc = `${voltInt} В (вне нормы)`;
-    warnings.push(`Напряжение '${voltStr}' выходит за пределы ГОСТ (06–89 В или код 90)`);
+    voltDesc = voltInt + " в (вне нормы)";
+    warnings.push("Напряжение '" + voltStr + "' выходит за пределы ГОСТ (06–89 в или код 90)");
   }
 
   const tolMap = { "0": "откл.", "1": "±6%", "2": "±8%", "3": "±10%", "4": "±12%", "5": "±15%", "6": "±20%", "7": "±25%", "8": "±30%" };
-  let tolDesc = tolMap[tolStr] ? `${tolStr} (${tolMap[tolStr]})` : `${tolStr} (недопустимый код)`;
-  if (!tolMap[tolStr]) warnings.push(`Код допуска '${tolStr}' не предусмотрен стандартом (допустимы 0–8)`);
+  let tolDesc = tolMap[tolStr] ? tolStr + " (" + tolMap[tolStr] + ")" : tolStr + " (недопустимый код)";
+  if (!tolMap[tolStr]) warnings.push("Код допуска '" + tolStr + "' не предусмотрен стандартом (допустимы 0–8)");
 
   const timeInt = parseInt(timeStr, 10);
   let timeDesc = "";
   if (timeInt >= 900) {
     const mins = timeInt - 900;
-    timeDesc = `${mins} мин (код ${timeStr})`;
-    if (mins < 15) warnings.push(`Код времени '${timeStr}' означает ${mins} мин (по ГОСТ минуты с '9' начинаются от 915)`);
+    timeDesc = mins + " мин (код " + timeStr + ")";
+    if (mins < 15) warnings.push("Код времени '" + timeStr + "' означает " + mins + " мин (по ГОСТ минуты с '9' начинаются от 915)");
   } else if (timeInt === 0) {
     timeDesc = "0 с (недопустимо)";
     warnings.push("Время сварки '000' недопустимо по ГОСТ");
-  } else timeDesc = `${timeInt} с`;
+  } else timeDesc = timeInt + " с";
 
   return {
-    "Код производителя": prod, "Диаметр": diamDesc, "Режим/Сопротивление": resDesc,
+    "Код производителя": prodDesc, "Диаметр": diamDesc, "Режим/Сопротивление": resDesc,
     "Напряжение": voltDesc, "Допуск R": tolDesc, "Время сварки": timeDesc,
     "Темп. компенсация": tkStr, "Контрольная сумма": csStr, _warnings: warnings
   };
 }
-
 function buildItfModules(digits24) {
   const modules = Array.of(1, 0, 1, 0);
   for (let i = 0; i < digits24.length; i += 2) {
     const p1 = ITF_PATTERNS[digits24.charAt(i)];
     const p2 = ITF_PATTERNS[digits24.charAt(i + 1)];
     for (let j = 0; j < 5; j++) {
-      const barW = p1.charAt(j) === 'w' ? 3 : 1;
-      const spaceW = p2.charAt(j) === 'w' ? 3 : 1;
+      const barW = p1.charAt(j) === "w" ? 3 : 1;
+      const spaceW = p2.charAt(j) === "w" ? 3 : 1;
       for (let b = 0; b < barW; b++) modules.push(1);
       for (let s = 0; s < spaceW; s++) modules.push(0);
     }
@@ -301,27 +346,31 @@ function buildItfModules(digits24) {
   modules.push(1, 1, 1, 0, 1);
   return modules;
 }
+
 function recalculateAll(preserveUserCode = false) {
   const statusEl = document.getElementById("calcStatus");
   const warnEl = document.getElementById("calcWarn");
   statusEl.style.display = "none";
   warnEl.style.display = "none";
 
-  const warnings = new Array();
-  const errors = new Array();
   const dEmpty = !document.getElementById("inDiam").value.trim();
   const vEmpty = !document.getElementById("inVolt").value.trim();
   const tEmpty = !document.getElementById("inTime").value.trim();
   const rEmpty = !document.getElementById("inRes").value.trim();
+
   if (dEmpty || vEmpty || tEmpty || rEmpty) {
     generatedCode = "";
     lastCanvas = null;
-    document.getElementById("previewImg").removeAttribute("src");
+    document.getElementById("previewWrap").style.display = "none";
     statusEl.textContent = "Заполните обязательные поля 1–4 (диаметр, напряжение, время, сопротивление) для расчёта кода и предпросмотра этикетки.";
     statusEl.style.display = "block";
     updateHGapVisibility();
     return;
   }
+
+  const warnings = new Array();
+  const errors = new Array();
+
   const diamRaw = document.getElementById("inDiam").value.trim();
   let diamStr = "000";
   if (!/^\d{1,3}$/.test(diamRaw)) {
@@ -332,22 +381,22 @@ function recalculateAll(preserveUserCode = false) {
     else if (dInt >= 1 && dInt <= 14) errors.push("Коды диаметра 001–014 зарезервированы стандартом (допустимы 0 или 15–799 мм).");
     else if (dInt >= 800) errors.push("Коды диаметра 800–999 отданы стандартом под дюймы (максимум 799 мм).");
     else {
-      diamStr = String(dInt).padStart(3, '0');
-      if (!STANDARD_DIAMETERS.has(dInt)) warnings.push(`Диаметр ${dInt} мм не входит в стандартный ряд ГОСТ 18599 (16..710 мм).`);
+      diamStr = String(dInt).padStart(3, "0");
+      if (!STANDARD_DIAMETERS.has(dInt)) warnings.push("Диаметр " + dInt + " мм не входит в стандартный ряд ГОСТ 18599 (16..710 мм).");
     }
   }
 
-  const voltNorm = document.getElementById("inVolt").value.trim().replace(',', '.');
-  let voltStr = "40", voltDisp = "40В";
-  if (voltNorm.includes('.')) {
-    if (parseFloat(voltNorm) === 39.5) { voltStr = "90"; voltDisp = "39,5В"; }
-    else errors.push("Из дробных напряжений стандартом допускается только 39,5 В (код 90).");
+  const voltNorm = document.getElementById("inVolt").value.trim().replace(",", ".");
+  let voltStr = "40", voltDisp = "40в";
+  if (voltNorm.includes(".")) {
+    if (parseFloat(voltNorm) === 39.5) { voltStr = "90"; voltDisp = "39,5в"; }
+    else errors.push("Из дробных напряжений стандартом допускается только 39,5 в (код 90).");
   } else if (/^\d+$/.test(voltNorm) && parseInt(voltNorm, 10) >= 6 && parseInt(voltNorm, 10) <= 89) {
     const vInt = parseInt(voltNorm, 10);
-    voltStr = String(vInt).padStart(2, '0');
-    voltDisp = `${vInt}В`;
+    voltStr = String(vInt).padStart(2, "0");
+    voltDisp = vInt + "в";
   } else {
-    errors.push("Напряжение должно быть целым числом 6–89 В или 39,5 В.");
+    errors.push("Напряжение должно быть целым числом 6–89 в или 39,5 в.");
   }
 
   const timeVal = parseInt(document.getElementById("inTime").value, 10);
@@ -356,26 +405,26 @@ function recalculateAll(preserveUserCode = false) {
     errors.push("Время сварки должно быть от 1 до 5940 секунд.");
   } else if (timeVal >= 900) {
     const mins = Math.min(Math.round(timeVal / 60), 99);
-    timeStr = "9" + String(mins).padStart(2, '0');
-    timeDisp = `${mins}мин`;
+    timeStr = "9" + String(mins).padStart(2, "0");
+    timeDisp = mins + "мин";
   } else {
-    timeStr = String(timeVal).padStart(3, '0');
-    timeDisp = `${timeVal}сек`;
+    timeStr = String(timeVal).padStart(3, "0");
+    timeDisp = timeVal + "сек";
   }
 
-  const resVal = parseFloat(document.getElementById("inRes").value.trim().replace(',', '.'));
+  const resVal = parseFloat(document.getElementById("inRes").value.trim().replace(",", "."));
   let resObj = { expr: "8", str: "100", decoded: 1.0 };
   if (isNaN(resVal) || resVal < 0.01 || resVal > 99.9) {
     errors.push("Сопротивление должно быть в диапазоне 0.01–99.9 Ом.");
   } else {
     resObj = encodeResistanceUMode(resVal);
     if (Math.abs(resVal - resObj.decoded) > 1e-6) {
-      warnings.push(`По формату коррекции K' (код ${resObj.expr}) сопротивление ${resVal} Ом закодировано как ${resObj.decoded} Ом.`);
+      warnings.push("По формату коррекции K' (код " + resObj.expr + ") сопротивление " + resVal + " Ом закодировано как " + resObj.decoded + " Ом.");
     }
   }
 
   const coolRaw = document.getElementById("inCool").value.trim();
-  const coolDefault = coolRaw ? (/^\d+$/.test(coolRaw) ? `${coolRaw}мин` : coolRaw) : "";
+  const coolDefault = coolRaw ? (/^\d+$/.test(coolRaw) ? coolRaw + "мин" : coolRaw) : "";
   const tolStr = document.getElementById("inTol").value;
 
   const prodRes = encodeManufacturer(document.getElementById("inProd").value.trim());
@@ -394,9 +443,9 @@ function recalculateAll(preserveUserCode = false) {
   const cs = calculateChecksum(base23);
   generatedCode = base23 + cs;
 
-  const uInfo = voltStr === "90" ? `90 (${voltDisp})` : `${voltStr}В`;
+  const uInfo = voltStr === "90" ? "90 (" + voltDisp + ")" : voltStr + "в";
   const dInfo = diamStr === "000" ? "000 (без диам.)" : diamStr;
-  statusEl.textContent = `Расчётный код: ${generatedCode}\nРасшифровка: Произв=${prodRes.val} | Ø=${dInfo} | Реж=${resObj.expr} | U=${uInfo} | R=${resObj.str} (${resObj.decoded}Ом) | Доп=${tolStr} | t=${timeStr} | ТК=${tkStr} | КС=${cs}`;
+  statusEl.textContent = "Расчётный код: " + generatedCode + "\nРасшифровка: Произв=" + prodRes.val + " | Ø=" + dInfo + " | Реж=" + resObj.expr + " | U=" + uInfo + " | R=" + resObj.str + " (" + resObj.decoded + "Ом) | Доп=" + tolStr + " | t=" + timeStr + " | ТК=" + tkStr + " | КС=" + cs;
   statusEl.style.display = "block";
 
   if (warnings.length > 0) {
@@ -406,15 +455,15 @@ function recalculateAll(preserveUserCode = false) {
 
   if (!preserveUserCode) {
     document.getElementById("editCode").value = generatedCode;
-    document.getElementById("txtVolt").value = `Напряжение: ${voltDisp}`;
-    document.getElementById("txtTime").value = `Сварка: ${timeDisp}`;
-    document.getElementById("txtCool").value = coolDefault ? `Охлаждение: ${coolDefault}` : "";
+    document.getElementById("txtVolt").value = "[b]Напряжение: " + voltDisp + "[/b]";
+    document.getElementById("txtTime").value = "[b]Сварка: " + timeDisp + "[/b]";
+    document.getElementById("txtCool").value = coolDefault ? "[b]Охлаждение: " + coolDefault + "[/b]" : "";
+    document.getElementById("txtDiam").value = diamStr !== "000" ? "[b]Ø " + parseInt(diamStr, 10) + "[/b]" : "";
   }
 
   updateHGapVisibility();
   renderLabel();
 }
-
 function updateHGapVisibility() {
   const w = parseFloat(document.getElementById("a4Width").value) || 85;
   document.getElementById("hGapWrap").style.display = Math.floor(200 / w) >= 2 ? "flex" : "none";
@@ -432,7 +481,7 @@ function analyzeEditedCode() {
   }
 
   if (!/^\d{24}$/.test(edited)) {
-    infoEl.textContent = `Введённое значение '${edited}' не является 24-значным цифровым кодом (длина: ${edited.length}).\n• Для штрихкода используется расчётный код: ${generatedCode}\n• В подпись под штрихкодом идёт введённый текст.`;
+    infoEl.textContent = "Введённое значение '" + edited + "' не является 24-значным цифровым кодом (длина: " + edited.length + ").\n• Для штрихкода используется расчётный код: " + generatedCode + "\n• В подпись под штрихкодом идёт введённый текст.";
     infoEl.style.display = "block";
     return { barcodeData: generatedCode, captionData: edited };
   }
@@ -443,14 +492,14 @@ function analyzeEditedCode() {
 
   for (const key of Object.keys(origF)) {
     if (key === "_warnings") continue;
-    if (origF[key] !== newF[key]) msgs.push(`Изменено — ${key}: ${origF[key]} → ${newF[key]}`);
+    if (origF[key] !== newF[key]) msgs.push("Изменено — " + key + ": " + origF[key] + " → " + newF[key]);
   }
-  for (const w of newF._warnings) msgs.push(`Предупреждение ГОСТ: ${w}`);
+  for (const w of newF._warnings) msgs.push("Предупреждение ГОСТ: " + w);
 
   const expectedCs = calculateChecksum(edited.slice(0, 23));
   const lastDigit = parseInt(edited.charAt(23), 10);
   if (lastDigit !== expectedCs) {
-    msgs.push(`Контрольная цифра '${lastDigit}' не сходится с расчётной '${expectedCs}'.`);
+    msgs.push("Контрольная цифра '" + lastDigit + "' не сходится с расчётной '" + expectedCs + "'.");
     fixBtn.style.display = "inline-block";
   }
 
@@ -470,10 +519,92 @@ function fixChecksum() {
   }
 }
 
+function resolveTextRule(rawVal) {
+  const s = (rawVal || "").trim();
+  if (!s || s === "-") return "";
+  if (/^-+$/.test(s)) return s.slice(1);
+  if (s.startsWith("--")) return s.slice(1);
+  return s;
+}
+
+function parseBbSegments(text) {
+  const segments = new Array();
+  const stack = { b: 0, i: 0, u: 0, s: 0 };
+  const regex = /\[(\/?)(b|i|u|s)\]/gi;
+  let lastIndex = 0;
+  let match;
+
+  while ((match = regex.exec(text)) !== null) {
+    if (match.index > lastIndex) {
+      segments.push({
+        text: text.slice(lastIndex, match.index),
+        b: stack.b > 0, i: stack.i > 0, u: stack.u > 0, s: stack.s > 0
+      });
+    }
+    const isClose = match.at(1) === "/";
+    const tag = match.at(2).toLowerCase();
+    if (isClose) stack[tag] = Math.max(0, stack[tag] - 1);
+    else stack[tag] += 1;
+    lastIndex = regex.lastIndex;
+  }
+
+  if (lastIndex < text.length) {
+    segments.push({
+      text: text.slice(lastIndex),
+      b: stack.b > 0, i: stack.i > 0, u: stack.u > 0, s: stack.s > 0
+    });
+  }
+  return segments;
+}
+
+function buildCanvasFont(seg, sizePx, baseBold) {
+  const style = seg.i ? "italic" : "normal";
+  const weight = (baseBold || seg.b) ? "bold" : "normal";
+  return style + " " + weight + " " + sizePx + "px Arial, sans-serif";
+}
+
+function measureBbText(ctx, segments, sizePx, baseBold) {
+  let total = 0;
+  for (const seg of segments) {
+    ctx.font = buildCanvasFont(seg, sizePx, baseBold);
+    total += ctx.measureText(seg.text).width;
+  }
+  return total;
+}
+
+function drawBbText(ctx, segments, x, y, sizePx, baseBold, align) {
+  const totalW = measureBbText(ctx, segments, sizePx, baseBold);
+  let curX = x;
+  if (align === "center") curX = x - totalW / 2;
+  else if (align === "right") curX = x - totalW;
+
+  ctx.textAlign = "left";
+  ctx.textBaseline = "top";
+  ctx.fillStyle = "#000000";
+  ctx.strokeStyle = "#000000";
+
+  for (const seg of segments) {
+    ctx.font = buildCanvasFont(seg, sizePx, baseBold);
+    const w = ctx.measureText(seg.text).width;
+    ctx.fillText(seg.text, curX, y);
+
+    const lineThick = Math.max(3, Math.round(sizePx * 0.065));
+    ctx.lineWidth = lineThick;
+    if (seg.u) {
+      const uy = y + Math.round(sizePx * 1.03);
+      ctx.beginPath(); ctx.moveTo(curX, uy); ctx.lineTo(curX + w, uy); ctx.stroke();
+    }
+    if (seg.s) {
+      const sy = y + Math.round(sizePx * 0.52);
+      ctx.beginPath(); ctx.moveTo(curX, sy); ctx.lineTo(curX + w, sy); ctx.stroke();
+    }
+    curX += w;
+  }
+}
+
 function renderLabel() {
   if (!generatedCode) return;
   const { barcodeData, captionData } = analyzeEditedCode();
-  const finalDiam = barcodeData.slice(8, 11);
 
   const modules = buildItfModules(barcodeData);
   const modPx = 12, barH = 440, quietZone = 165;
@@ -499,25 +630,20 @@ function renderLabel() {
   }
 
   const topParts = Array.of(
-    document.getElementById("txtVolt").value.trim(),
-    document.getElementById("txtTime").value.trim(),
-    document.getElementById("txtCool").value.trim()
-  ).filter(p => p && p !== "-");
+    resolveTextRule(document.getElementById("txtVolt").value),
+    resolveTextRule(document.getElementById("txtTime").value),
+    resolveTextRule(document.getElementById("txtCool").value)
+  ).filter(p => p.length > 0);
 
   if (topParts.length > 0) {
-    const topStr = topParts.join("   ");
-    const maxTopW = barsW;
+    const topSegs = parseBbSegments(topParts.join("   "));
     let topFontSize = 124;
-    ctx.font = `bold ${topFontSize}px Arial, sans-serif`;
-    const measuredTopW = ctx.measureText(topStr).width;
-    if (measuredTopW > maxTopW) {
-      topFontSize = Math.max(56, Math.floor(topFontSize * (maxTopW / measuredTopW)));
-      ctx.font = `bold ${topFontSize}px Arial, sans-serif`;
+    const measuredTopW = measureBbText(ctx, topSegs, topFontSize, false);
+    if (measuredTopW > barsW) {
+      topFontSize = Math.max(56, Math.floor(topFontSize * (barsW / measuredTopW)));
     }
     const topOffsetY = 22 + Math.round((124 - topFontSize) / 2);
-    ctx.textAlign = "center";
-    ctx.textBaseline = "top";
-    ctx.fillText(topStr, Math.floor(canvasW / 2), topOffsetY);
+    drawBbText(ctx, topSegs, Math.floor(canvasW / 2), topOffsetY, topFontSize, false, "center");
   }
 
   const bottomY = padTop + barH + 24;
@@ -531,49 +657,47 @@ function renderLabel() {
   }
 
   let rightLimit = bcEndX;
-  if (finalDiam !== "000") {
-    const diamLabel = `Ø ${parseInt(finalDiam, 10)}`;
-    ctx.font = "bold 136px Arial, sans-serif";
-    const diamW = ctx.measureText(diamLabel).width;
+  const diamText = resolveTextRule(document.getElementById("txtDiam").value);
+  if (diamText.length > 0) {
+    const diamSegs = parseBbSegments(diamText);
+    const diamW = measureBbText(ctx, diamSegs, 136, false);
     const diamX = bcEndX - diamW;
-    ctx.textAlign = "left";
-    ctx.textBaseline = "top";
-    ctx.fillText(diamLabel, diamX, bottomY);
+    drawBbText(ctx, diamSegs, diamX, bottomY, 136, false, "left");
     rightLimit = diamX - 45;
   }
 
   const leftLimit = bcStartX + logoW + (logoW ? 45 : 0);
   const availW = Math.max(200, rightLimit - leftLimit);
+  const cleanCaption = resolveTextRule(captionData);
 
-  let codeFontSize = 136;
-  ctx.font = `normal ${codeFontSize}px Arial, sans-serif`;
-  let measuredW = ctx.measureText(captionData).width;
-  if (measuredW > availW) {
-    codeFontSize = Math.max(60, Math.floor(codeFontSize * (availW / measuredW)));
-    ctx.font = `normal ${codeFontSize}px Arial, sans-serif`;
+  if (cleanCaption.length > 0) {
+    const capSegs = parseBbSegments(cleanCaption);
+    let codeFontSize = 136;
+    const measuredW = measureBbText(ctx, capSegs, codeFontSize, false);
+    if (measuredW > availW) {
+      codeFontSize = Math.max(60, Math.floor(codeFontSize * (availW / measuredW)));
+    }
+    const codeCenterX = Math.floor((leftLimit + rightLimit) / 2);
+    const codeOffsetY = bottomY + Math.round((baseRowH - codeFontSize) / 2);
+    drawBbText(ctx, capSegs, codeCenterX, codeOffsetY, codeFontSize, false, "center");
   }
-
-  const codeCenterX = Math.floor((leftLimit + rightLimit) / 2);
-  const codeOffsetY = bottomY + Math.round((baseRowH - codeFontSize) / 2);
-  ctx.textAlign = "center";
-  ctx.textBaseline = "top";
-  ctx.fillText(captionData, codeCenterX, codeOffsetY);
 
   lastCanvas = canvas;
   document.getElementById("previewImg").src = canvas.toDataURL("image/png");
+  document.getElementById("previewWrap").style.display = "block";
 }
 function getBaseSlug() {
   const { barcodeData } = analyzeEditedCode();
   const finalDiam = parseInt(barcodeData.slice(8, 11), 10);
-  const voltNorm = document.getElementById("inVolt").value.trim().replace(',', '.');
+  const voltNorm = document.getElementById("inVolt").value.trim().replace(",", ".");
   const vFile = parseFloat(voltNorm) === 39.5 ? "39.5" : String(parseInt(voltNorm, 10) || 40);
   const tFile = parseInt(document.getElementById("inTime").value, 10) || 10;
-  return `D${finalDiam}_${vFile}v_${tFile}s`;
+  return "D" + finalDiam + "_" + vFile + "v_" + tFile + "s";
 }
 
 function canvasToPng600DpiBlob(canvas) {
   const dataUrl = canvas.toDataURL("image/png");
-  const base64Part = dataUrl.split(',').at(1);
+  const base64Part = dataUrl.split(",").at(1);
   const bin = atob(base64Part);
   const arr = new Uint8Array(bin.length);
   for (let i = 0; i < bin.length; i++) arr[i] = bin.charCodeAt(i);
@@ -592,19 +716,19 @@ function canvasToPng600DpiBlob(canvas) {
 }
 
 function downloadPng() {
-    if (!lastCanvas) {
+  if (!lastCanvas) {
     alert("Сначала заполните обязательные поля 1–4, чтобы сформировать этикетку.");
     return;
   }
   const blob = canvasToPng600DpiBlob(lastCanvas);
   const a = document.createElement("a");
   a.href = URL.createObjectURL(blob);
-  a.download = `${getBaseSlug()}_label.png`;
+  a.download = getBaseSlug() + "_label.png";
   a.click();
 }
 
 function downloadPdf() {
-    if (!lastCanvas) {
+  if (!lastCanvas) {
     alert("Сначала заполните обязательные поля 1–4, чтобы сформировать этикетку.");
     return;
   }
@@ -684,7 +808,7 @@ function downloadPdf() {
     remaining -= placed;
 
     const jpgUrl = pCanvas.toDataURL("image/jpeg", 0.96);
-    const bin = atob(jpgUrl.split(',').at(1));
+    const bin = atob(jpgUrl.split(",").at(1));
     const bytes = new Uint8Array(bin.length);
     for (let i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
     pageJpegs.push(bytes);
@@ -693,7 +817,7 @@ function downloadPdf() {
   const pdfBlob = buildMultiPagePdf(pageJpegs, a4W, a4H);
   const a = document.createElement("a");
   a.href = URL.createObjectURL(pdfBlob);
-  a.download = `${getBaseSlug()}_label_A4.pdf`;
+  a.download = getBaseSlug() + "_label_A4.pdf";
   a.click();
 }
 
@@ -716,39 +840,39 @@ function buildMultiPagePdf(jpegs, imgW, imgH) {
   pushStr("%PDF-1.4\n");
   const n = jpegs.length;
   const kids = new Array();
-  for (let i = 0; i < n; i++) kids.push(`${3 + i * 3} 0 R`);
+  for (let i = 0; i < n; i++) kids.push((3 + i * 3) + " 0 R");
 
   offsets.splice(1, 1, byteLen);
   pushStr("1 0 obj\n<< /Type /Catalog /Pages 2 0 R >>\nendobj\n");
 
   offsets.splice(2, 1, byteLen);
-  pushStr(`2 0 obj\n<< /Type /Pages /Kids [${kids.join(" ")}] /Count ${n} >>\nendobj\n`);
+  pushStr("2 0 obj\n<< /Type /Pages /Kids [" + kids.join(" ") + "] /Count " + n + " >>\nendobj\n");
 
   for (let i = 0; i < n; i++) {
     const pageObj = 3 + i * 3;
     const contObj = 4 + i * 3;
     const imgObj = 5 + i * 3;
-    const streamCmd = `q\n595.28 0 0 841.89 0 0 cm\n/Im0 Do\nQ\n`;
+    const streamCmd = "q\n595.28 0 0 841.89 0 0 cm\n/Im0 Do\nQ\n";
 
     offsets.splice(pageObj, 1, byteLen);
-    pushStr(`${pageObj} 0 obj\n<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595.28 841.89] /Resources << /XObject << /Im0 ${imgObj} 0 R >> >> /Contents ${contObj} 0 R >>\nendobj\n`);
+    pushStr(pageObj + " 0 obj\n<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595.28 841.89] /Resources << /XObject << /Im0 " + imgObj + " 0 R >> >> /Contents " + contObj + " 0 R >>\nendobj\n");
 
     offsets.splice(contObj, 1, byteLen);
-    pushStr(`${contObj} 0 obj\n<< /Length ${streamCmd.length} >>\nstream\n${streamCmd}endstream\nendobj\n`);
+    pushStr(contObj + " 0 obj\n<< /Length " + streamCmd.length + " >>\nstream\n" + streamCmd + "endstream\nendobj\n");
 
     offsets.splice(imgObj, 1, byteLen);
-    pushStr(`${imgObj} 0 obj\n<< /Type /XObject /Subtype /Image /Width ${imgW} /Height ${imgH} /ColorSpace /DeviceRGB /BitsPerComponent 8 /Filter /DCTDecode /Length ${jpegs.at(i).length} >>\nstream\n`);
+    pushStr(imgObj + " 0 obj\n<< /Type /XObject /Subtype /Image /Width " + imgW + " /Height " + imgH + " /ColorSpace /DeviceRGB /BitsPerComponent 8 /Filter /DCTDecode /Length " + jpegs.at(i).length + " >>\nstream\n");
     pushBytes(jpegs.at(i));
     pushStr("\nendstream\nendobj\n");
   }
 
   const xrefStart = byteLen;
   const totalObjs = 3 + n * 3;
-  pushStr(`xref\n0 ${totalObjs}\n0000000000 65535 f \n`);
+  pushStr("xref\n0 " + totalObjs + "\n0000000000 65535 f \n");
   for (let i = 1; i < totalObjs; i++) {
-    pushStr(String(offsets.at(i)).padStart(10, '0') + " 00000 n \n");
+    pushStr(String(offsets.at(i)).padStart(10, "0") + " 00000 n \n");
   }
-  pushStr(`trailer\n<< /Size ${totalObjs} /Root 1 0 R >>\nstartxref\n${xrefStart}\n%%EOF`);
+  pushStr("trailer\n<< /Size " + totalObjs + " /Root 1 0 R >>\nstartxref\n" + xrefStart + "\n%%EOF");
 
   return new Blob(chunks, { type: "application/pdf" });
 }
@@ -757,7 +881,7 @@ function loadLogoFromDataUrl(dataUrl, name) {
   const img = new Image();
   img.onload = () => {
     logoImageObj = img;
-    document.getElementById("logoStatus").textContent = `Активен логотип: ${name}`;
+    document.getElementById("logoStatus").textContent = "Активен логотип: " + name;
     renderLabel();
   };
   img.src = dataUrl;
@@ -774,7 +898,7 @@ function clearLogo() {
 function resetDefaultLogo() {
   localStorage.removeItem("savedLabelLogo");
   document.getElementById("inLogo").value = "";
-  if (DEFAULT_LOGO_DATA_URL) {
+  if (typeof DEFAULT_LOGO_DATA_URL !== "undefined" && DEFAULT_LOGO_DATA_URL) {
     loadLogoFromDataUrl(DEFAULT_LOGO_DATA_URL, "СТОПТРОН (по умолчанию)");
   } else {
     logoImageObj = null;
@@ -797,19 +921,20 @@ document.getElementById("inLogo").addEventListener("change", (e) => {
 Array.of("inDiam", "inVolt", "inTime", "inRes", "inCool", "inTol", "inProd", "inTk").forEach(id => {
   document.getElementById(id).addEventListener("input", () => recalculateAll(false));
 });
-Array.of("editCode", "txtVolt", "txtTime", "txtCool").forEach(id => {
+Array.of("editCode", "txtVolt", "txtTime", "txtCool", "txtDiam").forEach(id => {
   document.getElementById(id).addEventListener("input", renderLabel);
 });
 document.getElementById("a4Width").addEventListener("input", updateHGapVisibility);
 
 window.addEventListener("DOMContentLoaded", () => {
   const savedLogo = localStorage.getItem("savedLabelLogo");
-    if (savedLogo) {
+  if (savedLogo) {
     loadLogoFromDataUrl(savedLogo, "сохранённый ранее");
-  } else if (DEFAULT_LOGO_DATA_URL) {
+  } else if (typeof DEFAULT_LOGO_DATA_URL !== "undefined" && DEFAULT_LOGO_DATA_URL) {
     loadLogoFromDataUrl(DEFAULT_LOGO_DATA_URL, "СТОПТРОН (по умолчанию)");
+  } else {
+    document.getElementById("logoStatus").textContent = "Без логотипа";
   }
-
   recalculateAll(false);
 });
 </script>
